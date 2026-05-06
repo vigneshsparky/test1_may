@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Technology Test - Vignesh </title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --html-color: #1a56db;
+      --html-bg: #ebf3ff;
+      --css-color: #7c3aed;
+      --css-bg: #f0eaff;
+      --js-color: #b45309;
+      --js-bg: #fef3c7;
+      --correct: #15803d;
+      --correct-bg: #dcfce7;
+      --wrong: #b91c1c;
+      --wrong-bg: #fee2e2;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --surface: #ffffff;
+      --page-bg: #f8fafc;
+      --accent: #1a56db;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--page-bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0 0 4rem;
+    }
+
+    /* HEADER */
+    .header {
+      background: #0f172a;
+      color: white;
+      padding: 2.5rem 2rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(59, 130, 246, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 50%, rgba(124, 58, 237, 0.2) 0%, transparent 60%);
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 15px;
+      color: #94a3b8;
+      margin-bottom: 1.25rem;
+    }
+
+    .badges {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* PROGRESS BAR */
+    .progress-bar-wrap {
+      background: #1e293b;
+      padding: 10px 2rem;
+    }
+
+    .progress-label {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      max-width: 680px;
+      margin: 0 auto;
+      height: 5px;
+      background: #334155;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      border-radius: 99px;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* MAIN */
+    .main {
+      max-width: 680px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    /* SECTION HEADER */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin: 2rem 0 1rem;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .sec-icon {
+      font-size: 20px;
+    }
+
+    .sec-html {
+      background: var(--html-bg);
+      color: var(--html-color);
+    }
+
+    .sec-css {
+      background: var(--css-bg);
+      color: var(--css-color);
+    }
+
+    .sec-js {
+      background: var(--js-bg);
+      color: var(--js-color);
+    }
+
+    /* QUESTION CARD */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 12px;
+      transition: box-shadow 0.2s;
+    }
+
+    .q-card:hover {
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .q-num {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .q-type {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+
+    .type-mcq {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .type-sa {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .q-text {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    code {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      background: #f1f5f9;
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    /* OPTIONS */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opt:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .opt.selected {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .opt input[type=radio] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .opt label {
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .opt.correct {
+      background: var(--correct-bg);
+      border-color: #86efac;
+    }
+
+    .opt.wrong {
+      background: var(--wrong-bg);
+      border-color: #fca5a5;
+    }
+
+    .opt.correct label {
+      color: var(--correct);
+      font-weight: 500;
+    }
+
+    .opt.wrong label {
+      color: var(--wrong);
+    }
+
+    /* SHORT ANSWER */
+    .sa-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 70px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: #f8fafc;
+      resize: vertical;
+      transition: border-color 0.15s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #93c5fd;
+      background: white;
+    }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    /* SUBMIT */
+    .submit-wrap {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .submit-btn {
+      display: inline-block;
+      padding: 13px 48px;
+      background: #0f172a;
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: -0.2px;
+    }
+
+    .submit-btn:hover {
+      background: #1e293b;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* RESULT */
+    .result-box {
+      display: none;
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .score-big {
+      font-size: 48px;
+      font-weight: 600;
+      letter-spacing: -2px;
+      color: var(--text);
+    }
+
+    .score-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .score-msg {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .score-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 1.25rem;
+    }
+
+    .sbar {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .sbar-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .sbar-score {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .sbar-html .sbar-label,
+    .sbar-html .sbar-score {
+      color: var(--html-color);
+    }
+
+    .sbar-css .sbar-label,
+    .sbar-css .sbar-score {
+      color: var(--css-color);
+    }
+
+    .sbar-js .sbar-label,
+    .sbar-js .sbar-score {
+      color: var(--js-color);
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="header-inner">
+      <h1>Web Technology Test - By Vignesh</h1>
+      <p>HTML, CSS & JavaScript</p>
+      <div class="badges">
+        <span class="badge">📄 HTML — 10 Qs</span>
+        <span class="badge">🎨 CSS — 10 Qs</span>
+        <span class="badge">⚡ JavaScript — 10 Qs</span>
+        <span class="badge">✍️ Short Answers Included</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-label">
+      <span>Progress</span>
+      <span id="prog-count">0 / 21 MCQs answered</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="prog-fill"></div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- ====== HTML SECTION ====== -->
+    <div class="section-head sec-html">
+      <span class="sec-icon">📄</span>
+      <span>Section 1 — HTML</span>
+    </div>
+
+    <div class="q-card" id="qb1">
+      <div class="q-meta"><span class="q-num">Q1</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">What does HTML stand for?</div>
+      <div class="options" data-q="q1" data-ans="a">
+        <div class="opt" onclick="pick(this,'q1','a')"><input type="radio" name="q1" id="q1a"><label for="q1a">HyperText
+            Markup Language</label></div>
+        <div class="opt" onclick="pick(this,'q1','b')"><input type="radio" name="q1" id="q1b"><label for="q1b">HyperText
+            Machine Language</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb2">
+      <div class="q-meta"><span class="q-num">Q2</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which tag is used to create a hyperlink?</div>
+      <div class="options" data-q="q2" data-ans="b">
+        <div class="opt" onclick="pick(this,'q2','a')"><input type="radio" name="q2" id="q2a"><label
+            for="q2a">&lt;link&gt;</label></div>
+        <div class="opt" onclick="pick(this,'q2','b')"><input type="radio" name="q2" id="q2b"><label
+            for="q2b">&lt;a&gt;</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb3">
+      <div class="q-meta"><span class="q-num">Q3</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which HTML tag displays an image?</div>
+      <div class="options" data-q="q3" data-ans="a">
+        <div class="opt" onclick="pick(this,'q3','a')"><input type="radio" name="q3" id="q3a"><label
+            for="q3a">&lt;img&gt;</label></div>
+        <div class="opt" onclick="pick(this,'q3','b')"><input type="radio" name="q3" id="q3b"><label
+            for="q3b">&lt;image&gt;</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb4">
+      <div class="q-meta"><span class="q-num">Q4</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which tag creates the largest heading?</div>
+      <div class="options" data-q="q4" data-ans="b">
+        <div class="opt" onclick="pick(this,'q4','a')"><input type="radio" name="q4" id="q4a"><label
+            for="q4a">&lt;h6&gt;</label></div>
+        <div class="opt" onclick="pick(this,'q4','b')"><input type="radio" name="q4" id="q4b"><label
+            for="q4b">&lt;h1&gt;</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb5">
+      <div class="q-meta"><span class="q-num">Q5</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which attribute provides alternative text for an image?</div>
+      <div class="options" data-q="q5" data-ans="a">
+        <div class="opt" onclick="pick(this,'q5','a')"><input type="radio" name="q5" id="q5a"><label
+            for="q5a">alt</label></div>
+        <div class="opt" onclick="pick(this,'q5','b')"><input type="radio" name="q5" id="q5b"><label
+            for="q5b">title</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb6">
+      <div class="q-meta"><span class="q-num">Q6</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which tag is used to create an unordered (bullet) list?</div>
+      <div class="options" data-q="q6" data-ans="b">
+        <div class="opt" onclick="pick(this,'q6','a')"><input type="radio" name="q6" id="q6a"><label
+            for="q6a">&lt;ol&gt;</label></div>
+        <div class="opt" onclick="pick(this,'q6','b')"><input type="radio" name="q6" id="q6b"><label
+            for="q6b">&lt;ul&gt;</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb7">
+      <div class="q-meta"><span class="q-num">Q7</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which HTML element defines a table row?</div>
+      <div class="options" data-q="q7" data-ans="a">
+        <div class="opt" onclick="pick(this,'q7','a')"><input type="radio" name="q7" id="q7a"><label
+            for="q7a">&lt;tr&gt;</label></div>
+        <div class="opt" onclick="pick(this,'q7','b')"><input type="radio" name="q7" id="q7b"><label
+            for="q7b">&lt;td&gt;</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb8">
+      <div class="q-meta"><span class="q-num">Q8</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which tag is used to create an input field in a form?</div>
+      <div class="options" data-q="q8" data-ans="b">
+        <div class="opt" onclick="pick(this,'q8','a')"><input type="radio" name="q8" id="q8a"><label
+            for="q8a">&lt;field&gt;</label></div>
+        <div class="opt" onclick="pick(this,'q8','b')"><input type="radio" name="q8" id="q8b"><label
+            for="q8b">&lt;input&gt;</label></div>
+      </div>
+    </div>
+
+    <!-- HTML Short Answers -->
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q9</span><span class="q-type type-sa">Short Answer</span></div>
+      <div class="q-text">What is the difference between <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> tags?
+      </div>
+      <div class="sa-label">Write your answer:</div>
+      <textarea placeholder="Your answer here..."></textarea>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q10</span><span class="q-type type-sa">Short Answer</span></div>
+      <div class="q-text">What is the purpose of the <code>&lt;head&gt;</code> section in an HTML document? Name two
+        things placed inside it.</div>
+      <div class="sa-label">Write your answer:</div>
+      <textarea placeholder="Your answer here..."></textarea>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ====== CSS SECTION ====== -->
+    <div class="section-head sec-css">
+      <span class="sec-icon">🎨</span>
+      <span>Section 2 — CSS</span>
+    </div>
+
+    <div class="q-card" id="qb11">
+      <div class="q-meta"><span class="q-num">Q11</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">What does CSS stand for?</div>
+      <div class="options" data-q="q11" data-ans="b">
+        <div class="opt" onclick="pick(this,'q11','a')"><input type="radio" name="q11" id="q11a"><label
+            for="q11a">Creative Style Sheets</label></div>
+        <div class="opt" onclick="pick(this,'q11','b')"><input type="radio" name="q11" id="q11b"><label
+            for="q11b">Cascading Style Sheets</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb12">
+      <div class="q-meta"><span class="q-num">Q12</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which property changes the text color?</div>
+      <div class="options" data-q="q12" data-ans="a">
+        <div class="opt" onclick="pick(this,'q12','a')"><input type="radio" name="q12" id="q12a"><label
+            for="q12a">color</label></div>
+        <div class="opt" onclick="pick(this,'q12','b')"><input type="radio" name="q12" id="q12b"><label
+            for="q12b">text-color</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb13">
+      <div class="q-meta"><span class="q-num">Q13</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which property adds space <strong>inside</strong> an element's border?</div>
+      <div class="options" data-q="q13" data-ans="b">
+        <div class="opt" onclick="pick(this,'q13','a')"><input type="radio" name="q13" id="q13a"><label
+            for="q13a">margin</label></div>
+        <div class="opt" onclick="pick(this,'q13','b')"><input type="radio" name="q13" id="q13b"><label
+            for="q13b">padding</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb14">
+      <div class="q-meta"><span class="q-num">Q14</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which selector targets an element with a specific class?</div>
+      <div class="options" data-q="q14" data-ans="a">
+        <div class="opt" onclick="pick(this,'q14','a')"><input type="radio" name="q14" id="q14a"><label
+            for="q14a">.classname</label></div>
+        <div class="opt" onclick="pick(this,'q14','b')"><input type="radio" name="q14" id="q14b"><label
+            for="q14b">#classname</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb15">
+      <div class="q-meta"><span class="q-num">Q15</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which property controls the font size?</div>
+      <div class="options" data-q="q15" data-ans="b">
+        <div class="opt" onclick="pick(this,'q15','a')"><input type="radio" name="q15" id="q15a"><label
+            for="q15a">font-weight</label></div>
+        <div class="opt" onclick="pick(this,'q15','b')"><input type="radio" name="q15" id="q15b"><label
+            for="q15b">font-size</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb16">
+      <div class="q-meta"><span class="q-num">Q16</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which CSS property makes an element's background a specific color?</div>
+      <div class="options" data-q="q16" data-ans="a">
+        <div class="opt" onclick="pick(this,'q16','a')"><input type="radio" name="q16" id="q16a"><label
+            for="q16a">background-color</label></div>
+        <div class="opt" onclick="pick(this,'q16','b')"><input type="radio" name="q16" id="q16b"><label
+            for="q16b">bg-color</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb17">
+      <div class="q-meta"><span class="q-num">Q17</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which property is used to make text bold in CSS?</div>
+      <div class="options" data-q="q17" data-ans="b">
+        <div class="opt" onclick="pick(this,'q17','a')"><input type="radio" name="q17" id="q17a"><label
+            for="q17a">font-style</label></div>
+        <div class="opt" onclick="pick(this,'q17','b')"><input type="radio" name="q17" id="q17b"><label
+            for="q17b">font-weight</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb18">
+      <div class="q-meta"><span class="q-num">Q18</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which CSS value hides an element but still takes up space?</div>
+      <div class="options" data-q="q18" data-ans="a">
+        <div class="opt" onclick="pick(this,'q18','a')"><input type="radio" name="q18" id="q18a"><label
+            for="q18a">visibility: hidden</label></div>
+        <div class="opt" onclick="pick(this,'q18','b')"><input type="radio" name="q18" id="q18b"><label
+            for="q18b">display: none</label></div>
+      </div>
+    </div>
+
+    <!-- CSS Short Answers -->
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q19</span><span class="q-type type-sa">Short Answer</span></div>
+      <div class="q-text">What is the difference between <code>margin</code> and <code>padding</code> in CSS?</div>
+      <div class="sa-label">Write your answer:</div>
+      <textarea placeholder="Your answer here..."></textarea>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q20</span><span class="q-type type-sa">Short Answer</span></div>
+      <div class="q-text">Name the three ways to apply CSS to an HTML document and briefly explain each.</div>
+      <div class="sa-label">Write your answer:</div>
+      <textarea placeholder="Your answer here..."></textarea>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ====== JS SECTION ====== -->
+    <div class="section-head sec-js">
+      <span class="sec-icon">⚡</span>
+      <span>Section 3 — JavaScript</span>
+    </div>
+
+    <div class="q-card" id="qb21">
+      <div class="q-meta"><span class="q-num">Q21</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which keyword declares a variable in modern JavaScript?</div>
+      <div class="options" data-q="q21" data-ans="a">
+        <div class="opt" onclick="pick(this,'q21','a')"><input type="radio" name="q21" id="q21a"><label
+            for="q21a">let</label></div>
+        <div class="opt" onclick="pick(this,'q21','b')"><input type="radio" name="q21" id="q21b"><label
+            for="q21b">define</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb22">
+      <div class="q-meta"><span class="q-num">Q22</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which method shows a popup alert box?</div>
+      <div class="options" data-q="q22" data-ans="b">
+        <div class="opt" onclick="pick(this,'q22','a')"><input type="radio" name="q22" id="q22a"><label
+            for="q22a">console.log()</label></div>
+        <div class="opt" onclick="pick(this,'q22','b')"><input type="radio" name="q22" id="q22b"><label
+            for="q22b">alert()</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb23">
+      <div class="q-meta"><span class="q-num">Q23</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">What does <code>typeof "hello"</code> return?</div>
+      <div class="options" data-q="q23" data-ans="a">
+        <div class="opt" onclick="pick(this,'q23','a')"><input type="radio" name="q23" id="q23a"><label
+            for="q23a">"string"</label></div>
+        <div class="opt" onclick="pick(this,'q23','b')"><input type="radio" name="q23" id="q23b"><label
+            for="q23b">"text"</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb24">
+      <div class="q-meta"><span class="q-num">Q24</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which symbol is used for single-line comments in JavaScript?</div>
+      <div class="options" data-q="q24" data-ans="b">
+        <div class="opt" onclick="pick(this,'q24','a')"><input type="radio" name="q24" id="q24a"><label for="q24a">/*
+            comment */</label></div>
+        <div class="opt" onclick="pick(this,'q24','b')"><input type="radio" name="q24" id="q24b"><label for="q24b">//
+            comment</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb25">
+      <div class="q-meta"><span class="q-num">Q25</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which method adds an item to the end of an array?</div>
+      <div class="options" data-q="q25" data-ans="a">
+        <div class="opt" onclick="pick(this,'q25','a')"><input type="radio" name="q25" id="q25a"><label
+            for="q25a">push()</label></div>
+        <div class="opt" onclick="pick(this,'q25','b')"><input type="radio" name="q25" id="q25b"><label
+            for="q25b">append()</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb26">
+      <div class="q-meta"><span class="q-num">Q26</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which of the following correctly creates a JavaScript function?</div>
+      <div class="options" data-q="q26" data-ans="b">
+        <div class="opt" onclick="pick(this,'q26','a')"><input type="radio" name="q26" id="q26a"><label
+            for="q26a"><code>create myFunc() {}</code></label></div>
+        <div class="opt" onclick="pick(this,'q26','b')"><input type="radio" name="q26" id="q26b"><label
+            for="q26b"><code>function myFunc() {}</code></label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb27">
+      <div class="q-meta"><span class="q-num">Q27</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">What will <code>5 + "3"</code> return in JavaScript?</div>
+      <div class="options" data-q="q27" data-ans="a">
+        <div class="opt" onclick="pick(this,'q27','a')"><input type="radio" name="q27" id="q27a"><label
+            for="q27a">"53"</label></div>
+        <div class="opt" onclick="pick(this,'q27','b')"><input type="radio" name="q27" id="q27b"><label
+            for="q27b">8</label></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qb28">
+      <div class="q-meta"><span class="q-num">Q28</span><span class="q-type type-mcq">MCQ</span></div>
+      <div class="q-text">Which method selects an HTML element by its ID in JavaScript?</div>
+      <div class="options" data-q="q28" data-ans="b">
+        <div class="opt" onclick="pick(this,'q28','a')"><input type="radio" name="q28" id="q28a"><label
+            for="q28a">document.findById()</label></div>
+        <div class="opt" onclick="pick(this,'q28','b')"><input type="radio" name="q28" id="q28b"><label
+            for="q28b">document.getElementById()</label></div>
+      </div>
+    </div>
+
+    <!-- JS Short Answers -->
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q29</span><span class="q-type type-sa">Short Answer</span></div>
+      <div class="q-text">What is the difference between <code>==</code> and <code>===</code> in JavaScript? Give an
+        example.</div>
+      <div class="sa-label">Write your answer:</div>
+      <textarea placeholder="Your answer here..."></textarea>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q30</span><span class="q-type type-sa">Short Answer</span></div>
+      <div class="q-text">Write a simple JavaScript function that takes two numbers and returns their sum.</div>
+      <div class="sa-label">Write your answer:</div>
+      <textarea placeholder="Your answer here..." style="font-family:'DM Mono',monospace; min-height:90px;"></textarea>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-wrap">
+      <button class="submit-btn" onclick="submitQuiz()">Submit & Check MCQ Score</button>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-box" id="result-box">
+      <div class="score-label">Your MCQ Score</div>
+      <div class="score-big" id="score-big">0 / 21</div>
+      <div class="score-msg" id="score-msg"></div>
+      <div class="score-bars">
+        <div class="sbar sbar-html">
+          <div class="sbar-label">HTML</div>
+          <div class="sbar-score" id="s-html">0/8</div>
+        </div>
+        <div class="sbar sbar-css">
+          <div class="sbar-label">CSS</div>
+          <div class="sbar-score" id="s-css">0/8</div>
+        </div>
+        <div class="sbar sbar-js">
+          <div class="sbar-label">JavaScript</div>
+          <div class="sbar-score" id="s-js">0/8</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:#94a3b8;margin-top:1rem;">Short answer questions are reviewed by your teacher
+        separately.</p>
+    </div>
+
+  </div>
+
+  <div class="footer">Grade 12 Web Technology Test &nbsp;·&nbsp; HTML · CSS · JavaScript</div>
+
+  <script>
+    var answers = {};
+    var totalMCQ = 21;
+
+    var correctAnswers = {
+      q1: 'a', q2: 'b', q3: 'a', q4: 'b', q5: 'a', q6: 'b', q7: 'a', q8: 'b',
+      q11: 'b', q12: 'a', q13: 'b', q14: 'a', q15: 'b', q16: 'a', q17: 'b', q18: 'a',
+      q21: 'a', q22: 'b', q23: 'a', q24: 'b', q25: 'a', q26: 'b', q27: 'a', q28: 'b'
+    };
+
+    var htmlQs = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8'];
+    var cssQs = ['q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18'];
+    var jsQs = ['q21', 'q22', 'q23', 'q24', 'q25', 'q26', 'q27', 'q28'];
+
+    function pick(el, qName, val) {
+      var siblings = el.parentNode.querySelectorAll('.opt');
+      siblings.forEach(function (s) { s.classList.remove('selected'); });
+      el.classList.add('selected');
+      el.querySelector('input').checked = true;
+      answers[qName] = val;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      var count = Object.keys(answers).length;
+      document.getElementById('prog-count').textContent = count + ' / ' + totalMCQ + ' MCQs answered';
+      document.getElementById('prog-fill').style.width = Math.round((count / totalMCQ) * 100) + '%';
+    }
+
+    function sectionScore(qList) {
+      var score = 0;
+      qList.forEach(function (q) {
+        if (answers[q] === correctAnswers[q]) score++;
+      });
+      return score;
+    }
+
+    function submitQuiz() {
+      var total = 0;
+      Object.keys(correctAnswers).forEach(function (q) {
+        var num = q.replace('q', '');
+        var block = document.getElementById('qb' + num);
+        if (!block) return;
+        var opts = block.querySelectorAll('.opt');
+        opts.forEach(function (o) { o.classList.remove('correct', 'wrong'); });
+        var correct = correctAnswers[q];
+        var selected = answers[q];
+        if (selected === correct) {
+          total++;
+          opts.forEach(function (o) {
+            if (o.querySelector('input').id === q + correct) o.classList.add('correct');
+          });
+        } else {
+          opts.forEach(function (o) {
+            var inp = o.querySelector('input');
+            if (inp.id === q + correct) o.classList.add('correct');
+            else if (selected && inp.id === q + selected) o.classList.add('wrong');
+          });
+        }
+      });
+
+      var hScore = sectionScore(htmlQs);
+      var cScore = sectionScore(cssQs);
+      var jScore = sectionScore(jsQs);
+      var pct = Math.round((total / totalMCQ) * 100);
+      var msgs = ['Keep practicing! You can do it. 💪', 'Good effort! Review the topics you missed. 📖', 'Good job! Almost there. 👍', 'Excellent work! 🎉', 'Perfect score! Outstanding! 🏆'];
+      var msgIdx = pct < 40 ? 0 : pct < 60 ? 1 : pct < 80 ? 2 : pct < 100 ? 3 : 4;
+
+      document.getElementById('score-big').textContent = total + ' / ' + totalMCQ;
+      document.getElementById('score-msg').textContent = pct + '% — ' + msgs[msgIdx];
+      document.getElementById('s-html').textContent = hScore + '/8';
+      document.getElementById('s-css').textContent = cScore + '/8';
+      document.getElementById('s-js').textContent = jScore + '/8';
+
+      var rb = document.getElementById('result-box');
+      rb.classList.add('show');
+      rb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('prog-fill').style.width = '100%';
+      document.getElementById('prog-count').textContent = totalMCQ + ' / ' + totalMCQ + ' MCQs answered';
+    }
+  </script>
+</body>
+
+</html>
